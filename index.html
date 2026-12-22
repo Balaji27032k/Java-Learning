@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4faaa5" />
+  <title>Olie Films</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Arial:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Olie Films reference palette: teal field with warm ivory artwork and type. */
+      --teal-center: #8BCFC4;
+      --teal-left: #5CA6A4;
+      --teal-right: #527F8A;
+      --ivory: #FFF8E9;
+      --nav-font: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; width:100%; min-height:100%; }
+    body { font-family:var(--nav-font); color:var(--ivory); background:var(--teal-left); }
+    .site {
+      position:relative; width:100%; min-height:100svh; height:100svh; overflow:hidden; isolation:isolate;
+      background: radial-gradient(ellipse 54% 76% at 49% 58%, var(--teal-center) 0%, #7CC4BA 31%, #65B1AC 58%, var(--teal-left) 100%),
+                  linear-gradient(105deg, #5AA3A2 0%, #72BDB5 48%, var(--teal-right) 100%);
+    }
+    /* Very subtle film-grain texture, not a visible overlay. */
+    .grain { pointer-events:none; position:absolute; inset:0; z-index:0; opacity:.045; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"); }
+    .waves { position:absolute; z-index:1; left:0; top:0; width:42%; height:100%; pointer-events:none; }
+    .waves path { fill:none; stroke:var(--ivory); stroke-width:3.2; stroke-linecap:round; opacity:.96; vector-effect:non-scaling-stroke; }
+    header { position:absolute; z-index:2; top:8.1%; left:75.2%; transform:translateX(-50%); display:flex; align-items:baseline; gap:22px; white-space:nowrap; }
+    .brand { color:var(--ivory); font-family:'Alex Brush','Brush Script MT',cursive; font-size:clamp(76px,8.3vw,116px); font-weight:400; line-height:.82; letter-spacing:-2.5px; text-decoration:none; }
+    .brand-sub { color:var(--ivory); font-family:var(--nav-font); font-size:clamp(10px,1.12vw,15px); font-weight:600; letter-spacing:.66em; }
+    nav { position:absolute; z-index:2; top:39.5%; right:8.4%; display:flex; flex-direction:column; align-items:flex-end; gap:24px; }
+    nav a { color:var(--ivory); font-family:var(--nav-font); font-size:clamp(25px,2.75vw,38px); font-weight:500; line-height:1.1; letter-spacing:-1.5px; text-decoration:none; transition:opacity .18s ease; }
+    nav a:hover, nav a:focus-visible { opacity:.72; outline:none; }
+    .view { display:none; position:relative; z-index:3; width:min(900px,76vw); margin:0 auto; padding:27vh 0 9vh; }
+    .view.active { display:block; }
+    .view h1 { margin:0 0 22px; color:var(--ivory); font-size:clamp(34px,5vw,62px); font-weight:500; letter-spacing:-.05em; }
+    .view .intro { max-width:620px; line-height:1.7; font-size:16px; }
+    .back-home { display:inline-block; margin-top:28px; color:var(--ivory); text-decoration:none; border-bottom:1px solid currentColor; padding-bottom:5px; }
+    .film-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:30px; }
+    .film { min-width:0; }
+    .film img, .film .placeholder { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:rgba(255,248,233,.13); border:1px solid rgba(255,248,233,.35); }
+    .film h2 { font-size:17px; font-weight:500; margin:12px 0 5px; }
+    .film p { margin:0; font-size:13px; line-height:1.5; opacity:.85; }
+    .contact-line { font-size:18px; margin:10px 0; }
+    .contact-line a { color:inherit; }
+    @media (max-width:700px) {
+      .site { min-height:100svh; height:100svh; }
+      .waves { width:57%; height:100%; left:0; }
+      .waves path { stroke-width:2.7; }
+      header { top:14.1%; left:68%; gap:9px; transform:translateX(-50%); }
+      .brand { font-size:clamp(55px,12vw,76px); letter-spacing:-1px; }
+      .brand-sub { font-size:8px; letter-spacing:.48em; }
+      nav { top:37.2%; right:8.5%; gap:25px; }
+      nav a { font-size:clamp(25px,5.1vw,34px); letter-spacing:-1.1px; }
+      .view { width:82vw; padding-top:26vh; }
+      .film-list { grid-template-columns:1fr; }
+    }
+    @media (max-height:520px) and (orientation:landscape) {
+      header { top:7%; } nav { top:35%; gap:12px; }
+      .brand { font-size:clamp(54px,8vw,82px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="site" id="site">
+    <div class="grain"></div>
+    <svg class="waves" viewBox="0 0 560 900" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-35 95 C8 112 22 185 88 232 C160 284 258 307 326 397 C395 489 405 611 431 755 C444 824 463 879 505 930"/>
+      <path d="M-42 278 C4 296 18 364 78 407 C148 457 238 479 298 558 C357 638 365 756 389 846 C404 900 421 932 455 963"/>
+      <path d="M-50 443 C-3 462 10 523 67 562 C132 607 214 632 270 706 C321 776 329 866 354 930 C366 962 383 985 409 1008"/>
+      <path d="M-58 588 C-12 605 0 657 54 694 C112 734 190 758 240 821 C281 872 292 930 319 973 C337 1000 352 1018 374 1035"/>
+      <path d="M-66 724 C-22 740 -9 782 42 815 C96 850 162 872 207 920 C242 958 255 994 281 1026 C298 1046 314 1060 333 1075"/>
+      <path d="M-74 840 C-32 854 -17 889 30 920 C78 951 132 970 175 1008 C207 1036 222 1064 246 1088"/>
+    </svg>
+    <header aria-label="Olie Films"><a class="brand" href="#home">Olie</a><span class="brand-sub">FILMS’S</span></header>
+    <nav aria-label="Main navigation">
+      <a href="#people" data-page="people">PEOPLE</a>
+      <a href="#films" data-page="films">FILMS</a>
+      <a href="#contact" data-page="contact">CONTACT</a>
+    </nav>
+
+    <section class="view" id="people">
+      <h1>People</h1>
+      <p class="intro">The people behind Olie Films. Team profiles and biographies can be added and managed through the content dashboard.</p>
+      <a class="back-home" href="#home">Back to home</a>
+    </section>
+    <section class="view" id="films">
+      <h1>Films</h1>
+      <p class="intro">A collection of films by Olie Films.</p>
+      <div class="film-list" id="filmList"></div>
+      <a class="back-home" href="#home">Back to home</a>
+    </section>
+    <section class="view" id="contact">
+      <h1>Contact</h1>
+      <p class="intro">For enquiries and collaborations, please get in touch.</p>
+      <p class="contact-line"><a href="mailto:hello@olivefilms.example">hello@olivefilms.example</a></p>
+      <a class="back-home" href="#home">Back to home</a>
+    </section>
+
+  </main>
+  <script>
+    const films = [
+      { title: 'A Story in Light', description: 'A film by Olie Films.', image: '' },
+      { title: 'The Quiet Between', description: 'Stories, people and moments.', image: '' },
+      { title: 'Beyond the Frame', description: 'More from Olie Films.', image: '' }
+    ];
+    function renderFilms() {
+      const list = document.getElementById('filmList'); list.innerHTML = '';
+      films.forEach(film => {
+        const card = document.createElement('article'); card.className = 'film';
+        if (film.image) { const img = document.createElement('img'); img.src = film.image; img.alt = film.title; card.appendChild(img); }
+        else { const ph = document.createElement('div'); ph.className = 'placeholder'; card.appendChild(ph); }
+        const h = document.createElement('h2'); h.textContent = film.title;
+        const p = document.createElement('p'); p.textContent = film.description;
+        card.append(h,p); list.appendChild(card);
+      });
+    }
+    function route() {
+      const page = location.hash.replace('#','') || 'home';
+      document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === page));
+      document.querySelector('nav').style.display = page === 'home' ? 'flex' : 'none';
+      document.querySelector('header').style.display = 'flex';
+      renderFilms();
+    }
+    window.addEventListener('hashchange', route); route();
+  </script>
+</body>
+</html>
